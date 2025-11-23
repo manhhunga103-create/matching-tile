@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Document</title>
+  </head>
+  <body>
+<div class="container">
+  <div class="card" data-image="https://i.pinimg.com/736x/30/b8/6c/30b86cc8bc83d5962daba192217cc6f0.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  <div class="card" data-image="https://i.pinimg.com/736x/30/b8/6c/30b86cc8bc83d5962daba192217cc6f0.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  
+  <div class="card" data-image="https://i.pinimg.com/736x/27/a8/48/27a8483818880edfabac7cfd243072d9.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  <div class="card" data-image="https://i.pinimg.com/736x/27/a8/48/27a8483818880edfabac7cfd243072d9.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  
+  <div class="card" data-image="https://i.pinimg.com/736x/17/f2/f1/17f2f1ee72f85b2745860bf6cbde9b82.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  <div class="card" data-image="https://i.pinimg.com/736x/17/f2/f1/17f2f1ee72f85b2745860bf6cbde9b82.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  
+  <div class="card" data-image="https://i.pinimg.com/736x/dd/cb/36/ddcb361a6f93e2518268638305e528ba.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+  <div class="card" data-image="https://i.pinimg.com/736x/dd/cb/36/ddcb361a6f93e2518268638305e528ba.jpg">
+    <img src="https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg" alt="">
+  </div>
+
+  <script>
+    const container = document.querySelector('.container');
+const cards = Array.from(document.querySelectorAll('.card'));
+const coverImage = 'https://i.pinimg.com/736x/1c/c7/01/1cc701f8e3ccbb3fb48e9b2b928add5c.jpg';
+
+function shuffleCards() {
+  const shuffled = cards.sort(() => Math.random() - 0.5);
+  shuffled.forEach(card => container.appendChild(card));
+}
+shuffleCards();
+
+let flippedCards = [];
+let lockBoard = false;
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    if (lockBoard || card.classList.contains('flipped')) return;
+
+    card.querySelector('img').src = card.dataset.image;
+    card.classList.add('flipped');
+    flippedCards.push(card);
+
+    if (flippedCards.length === 2) {
+      checkMatch();
+    }
+  });
+});
+
+function checkMatch() {
+  const [card1, card2] = flippedCards;
+
+  if (card1.dataset.image === card2.dataset.image) {
+    flippedCards = [];
+  } else {
+    lockBoard = true;
+    setTimeout(() => {
+      card1.querySelector('img').src = coverImage;
+      card2.querySelector('img').src = coverImage;
+      card1.classList.remove('flipped');
+      card2.classList.remove('flipped');
+      flippedCards = [];
+      lockBoard = false;
+    }, 1000);
+  }
+}
+
+  </script>
+  </body>
+</html>
